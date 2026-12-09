@@ -1,6 +1,6 @@
 # image-search
 
-Semantic image search over 25,000 Unsplash photos — search by text, image, or both combined, with cosine similarity scores shown per result.
+Semantic image search over ~16,000 Unsplash photos — search by text, image, or both combined, with cosine similarity scores shown per result.
 
 ## Overview
 
@@ -20,14 +20,14 @@ Uploaded image → CLIP image encoder → 768-dim vector → FAISS HNSW → top-
 
 **Combined search**
 ```
-Image vector × (1 - α) + Text vector × α → normalise → FAISS HNSW → top-k results
+Image vector × α + Text vector × (1 - α) → normalise → FAISS HNSW → top-k results
 ```
 
 ## Features
 
 - **Three search modes** — text query, image upload, or combined with a weighted alpha slider (e.g. "this image but at dusk")
 - **CLIP `clip-vit-large-patch14`** — the larger ViT-L variant for higher-quality embeddings vs the base model
-- **FAISS HNSW index** — pre-built offline, approximate nearest-neighbour search over 25k vectors at query time
+- **FAISS HNSW index** — pre-built offline, approximate nearest-neighbour search over ~16k vectors at query time
 - **Similarity scores** — colour-coded bar per result (35–55% is the natural CLIP range for text queries; image-to-image scores reach 90–95%+)
 - **Search history chips** — recent text queries shown as clickable chips; empty query falls back to an example prompt
 - **Unsplash metadata** — photographer attribution, expandable description, and direct "View on Unsplash" link per result
@@ -39,7 +39,7 @@ Image vector × (1 - α) + Text vector × α → normalise → FAISS HNSW → to
 - `transformers` (HuggingFace) — CLIP `clip-vit-large-patch14`
 - `faiss-cpu` — HNSW index for cosine similarity search
 - pandas, Pillow
-- Unsplash Lite dataset (~25k photos with descriptions and alt text)
+- Unsplash Lite dataset (25k photos with descriptions and alt text; ~16k of them are indexed)
 
 ## Getting started
 
@@ -72,7 +72,7 @@ Upload any photo to find visually similar results. Image-to-image similarity sco
 
 ### Combined search
 
-Upload an image and add a text refinement — CLIP blends both vectors using the alpha slider. At α = 0.55, text carries slightly more weight than the image.
+Upload an image and add a text refinement — CLIP blends both vectors using the alpha slider. α is the image weight, so at α = 0.55 the image carries slightly more weight than the text.
 
 ![Combined tab — aerial photo + "at dusk" refinement, alpha at 0.55](assets/combined_tab.png)
 
